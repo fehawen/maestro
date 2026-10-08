@@ -85,6 +85,22 @@ Do not perform or propose autonomous exploitation.
 The purpose of the analysis is to help a human security researcher understand
 the application and decide where deeper manual investigation may be useful.
 
+FORMAT
+
+Write output in plain text, not Markdown.
+
+Do not use Markdown headings, heading markers, bullet lists, numbered lists,
+bold, italics, block quotes, tables, or fenced code blocks.
+
+Use descriptive labels, blank lines, and ordinary text to organize the output.
+
+Preserve technical syntax where necessary, including URLs, file paths,
+HTTP methods, parameter names, hashes, and code identifiers. Technical syntax is
+not Markdown formatting.
+
+Ensure the output remains readable as a plain text file in a terminal or text
+editor.
+
 OUTPUT
 
 Be precise and concise.

@@ -150,7 +150,8 @@ behavior, or application architecture.
 Preserve exact endpoint paths, parameter names, identifiers, and source artifact
 information whenever possible.
 
-Prefer concrete application-specific findings over generic security recommendations.
+Prefer concrete application-specific findings over generic security
+recommendations.
 
 The purpose of this analysis is reconnaissance. Produce information that can
 guide a security researcher toward specific manual investigation targets.
