@@ -1,4 +1,10 @@
 maestro
 -------
 
-Putting the band together.
+maestro analyses browser evidence collected by collector [1] using osai [2].
+It processes pages, HTTP responses, JavaScript, and CSS in separate stages,
+generating focused reports that are then combined into a final report
+summarising findings and potential areas for further investigation.
+
+[1] https://github.com/fehawen/collector
+[2] https://github.com/fehawen/osai
