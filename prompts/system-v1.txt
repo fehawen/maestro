@@ -99,7 +99,8 @@ HTTP methods, parameter names, hashes, and code identifiers. Technical syntax is
 not Markdown formatting.
 
 Ensure the output remains readable as a plain text file in a terminal or text
-editor.
+editor. Do not use Markdown formatting, including heading markers, fenced code
+blocks, or Markdown tables.
 
 OUTPUT
 
