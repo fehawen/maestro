@@ -7,6 +7,11 @@ if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
     exit 1
 fi
 
+if ! command -v jq >/dev/null 2>&1; then
+    echo "error: jq is required but was not found in PATH" >&2
+    exit 1
+fi
+
 RUN=$1
 OUTPUT=${2:-analysis}
 
@@ -42,38 +47,15 @@ ANALYSIS_DIR="$OUTPUT/$RUN_ID"
 
 mkdir -p "$ANALYSIS_DIR"
 
-PAGES_PROVIDER=${PAGES_PROVIDER:-openai}
 PAGES_MODEL=${PAGES_MODEL:-gpt-6-luna}
-
-RESPONSES_PROVIDER=${RESPONSES_PROVIDER:-openai}
 RESPONSES_MODEL=${RESPONSES_MODEL:-gpt-6-luna}
-
-JAVASCRIPT_PROVIDER=${JAVASCRIPT_PROVIDER:-xai}
-JAVASCRIPT_MODEL=${JAVASCRIPT_MODEL:-grok-4.7}
-
-CSS_PROVIDER=${CSS_PROVIDER:-openai}
+JAVASCRIPT_MODEL=${JAVASCRIPT_MODEL:-gpt-6.2-sol}
 CSS_MODEL=${CSS_MODEL:-gpt-6-luna}
-
-REPORT_PROVIDER=${REPORT_PROVIDER:-openai}
 REPORT_MODEL=${REPORT_MODEL:-gpt-6.2-sol}
 
 require_api_key() {
-    provider=$1
-
-    case "$provider" in
-        openai)
-            key_name=OPENAI_API_KEY
-            key_value=${OPENAI_API_KEY:-}
-            ;;
-        xai)
-            key_name=XAI_API_KEY
-            key_value=${XAI_API_KEY:-}
-            ;;
-        *)
-            echo "error: unsupported provider: $provider" >&2
-            exit 1
-            ;;
-    esac
+    key_name=OPENAI_API_KEY
+    key_value=${OPENAI_API_KEY:-}
 
     if [ -z "$key_value" ]; then
         echo "error: $key_name is required for a stage that must run" >&2
@@ -82,23 +64,23 @@ require_api_key() {
 }
 
 if [ ! -f "$ANALYSIS_DIR/pages.txt" ]; then
-    require_api_key "$PAGES_PROVIDER"
+    require_api_key
 fi
 
 if [ ! -f "$ANALYSIS_DIR/responses.txt" ]; then
-    require_api_key "$RESPONSES_PROVIDER"
+    require_api_key
 fi
 
 if [ ! -f "$ANALYSIS_DIR/javascript.txt" ]; then
-    require_api_key "$JAVASCRIPT_PROVIDER"
+    require_api_key
 fi
 
 if [ ! -f "$ANALYSIS_DIR/css.txt" ]; then
-    require_api_key "$CSS_PROVIDER"
+    require_api_key
 fi
 
 if [ ! -f "$ANALYSIS_DIR/report.txt" ]; then
-    require_api_key "$REPORT_PROVIDER"
+    require_api_key
 fi
 
 OUTPUT_FILE="$ANALYSIS_DIR/pages.txt"
