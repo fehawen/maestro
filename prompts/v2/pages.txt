@@ -1,0 +1,16 @@
+Review the browser observation records and map application areas, navigation,
+forms, and object relationships directly supported by the capture.
+
+Distinguish a page the browser visited, a link or form rendered on a page,
+and a destination merely referenced in the input. Preserve the observation
+URL and the specific element or field behind each finding. Record the form
+action, method, and relevant field names when supplied. Distinguish a rendered
+form from an observed submission.
+
+Focus on application-specific evidence such as account or organization
+features, administrative labels, object identifiers, search and filters,
+and file transfer controls. A UI label establishes what was displayed.
+Report actual behavior only when the observations record it.
+
+Use the shared finding format. If the input contains no relevant
+observations, say so and identify any evident coverage limitation.

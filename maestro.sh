@@ -2,8 +2,8 @@
 
 set -eu
 
-if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
-    echo "usage: $0 RUN [OUTPUT]" >&2
+if [ "$#" -lt 1 ] || [ "$#" -gt 3 ]; then
+    echo "usage: $0 RUN [OUTPUT] [PROMPT_VERSION]" >&2
     exit 1
 fi
 
@@ -14,6 +14,7 @@ fi
 
 RUN=$1
 OUTPUT=${2:-analysis}
+PROMPT_VERSION=${3:-v2}
 
 if [ ! -d "$RUN" ]; then
     echo "error: run directory does not exist: $RUN" >&2
@@ -41,9 +42,15 @@ if [ ! -f "$RUN/artifacts.jsonl" ]; then
 fi
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "$0")" && pwd)
+PROMPTS_DIR="$SCRIPT_DIR/prompts/$PROMPT_VERSION"
+
+if [ ! -d "$PROMPTS_DIR" ]; then
+    echo "error: prompt version not found: $PROMPT_VERSION" >&2
+    exit 1
+fi
 
 RUN_ID=$(basename "$RUN")
-ANALYSIS_DIR="$OUTPUT/$RUN_ID"
+ANALYSIS_DIR="$OUTPUT/$RUN_ID/$PROMPT_VERSION"
 
 mkdir -p "$ANALYSIS_DIR"
 
@@ -93,8 +100,8 @@ if [ ! -f "$OUTPUT_FILE" ]; then
     if osai \
         -provider "$PAGES_PROVIDER" \
         -model "$PAGES_MODEL" \
-        -system "@$SCRIPT_DIR/prompts/system-v1.txt" \
-        -prompt "@$SCRIPT_DIR/prompts/pages-v1.txt" \
+        -system "@$PROMPTS_DIR/system.txt" \
+        -prompt "@$PROMPTS_DIR/pages.txt" \
         -input "$RUN/observations.jsonl" \
         > "$TMP_FILE"
     then
@@ -117,8 +124,8 @@ if [ ! -f "$OUTPUT_FILE" ]; then
     if osai \
         -provider "$RESPONSES_PROVIDER" \
         -model "$RESPONSES_MODEL" \
-        -system "@$SCRIPT_DIR/prompts/system-v1.txt" \
-        -prompt "@$SCRIPT_DIR/prompts/responses-v1.txt" \
+        -system "@$PROMPTS_DIR/system.txt" \
+        -prompt "@$PROMPTS_DIR/responses.txt" \
         -input "$RUN/responses.jsonl" \
         > "$TMP_FILE"
     then
@@ -198,8 +205,8 @@ if [ ! -f "$OUTPUT_FILE" ]; then
     elif osai \
         -provider "$JAVASCRIPT_PROVIDER" \
         -model "$JAVASCRIPT_MODEL" \
-        -system "@$SCRIPT_DIR/prompts/system-v1.txt" \
-        -prompt "@$SCRIPT_DIR/prompts/javascript-v1.txt" \
+        -system "@$PROMPTS_DIR/system.txt" \
+        -prompt "@$PROMPTS_DIR/javascript.txt" \
         -input "$INPUT_FILE" \
         > "$TMP_FILE"
     then
@@ -280,8 +287,8 @@ if [ ! -f "$OUTPUT_FILE" ]; then
     elif osai \
         -provider "$CSS_PROVIDER" \
         -model "$CSS_MODEL" \
-        -system "@$SCRIPT_DIR/prompts/system-v1.txt" \
-        -prompt "@$SCRIPT_DIR/prompts/css-v1.txt" \
+        -system "@$PROMPTS_DIR/system.txt" \
+        -prompt "@$PROMPTS_DIR/css.txt" \
         -input "$INPUT_FILE" \
         > "$TMP_FILE"
     then
@@ -318,8 +325,8 @@ if [ ! -f "$OUTPUT_FILE" ]; then
     if osai \
         -provider "$REPORT_PROVIDER" \
         -model "$REPORT_MODEL" \
-        -system "@$SCRIPT_DIR/prompts/system-v1.txt" \
-        -prompt "@$SCRIPT_DIR/prompts/report-v1.txt" \
+        -system "@$PROMPTS_DIR/system.txt" \
+        -prompt "@$PROMPTS_DIR/report.txt" \
         -input "$INPUT_FILE" \
         > "$OUTPUT_TMP"
     then

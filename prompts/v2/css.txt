@@ -1,0 +1,14 @@
+Review the supplied stylesheets for application-specific evidence about UI
+components, conditional presentation, and referenced resources. Focus on
+selectors, declarations, media queries, resource URLs, and relevant comments
+or source-map references that add concrete information.
+
+For each finding, include the stored artifact path, SHA-256, one relevant
+source URL, and the exact selector, rule, or resource reference when
+available. Distinguish a selector name from a declaration that controls
+visibility. Describe the declared condition and effect. Leave element
+presence, runtime visibility, and permissions unresolved unless supported
+by the supplied evidence.
+
+Use the shared finding format. If the artifacts contain only generic styling
+or yield no application-specific findings, say so briefly.

@@ -1,0 +1,17 @@
+Review browser-collected HTTP response records. Focus on meaningful differences
+or patterns in status, resource type, content type, caching, CORS, cookies,
+redirects, and other response headers.
+
+For each finding, preserve the response URL, status code, request method, and
+resource type when present, plus the header or other field that supports the
+observation. Scope header findings to the cited records. Distinguish a header
+omitted from recorded headers from a record with unavailable header data.
+Use relevant comparison records when describing a difference.
+
+Describe each observed redirect hop using its status and Location when
+available. Describe a redirect chain only when the records establish the
+links between hops. Attribute server or framework indicators to the field
+that reports them.
+
+Use the shared finding format. If the input contains no relevant
+observations, say so and identify any evident coverage limitation.

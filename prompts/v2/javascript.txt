@@ -1,0 +1,25 @@
+Review the supplied JavaScript artifacts for concrete application structure and
+client-side behavior. Focus on route definitions, request construction, data
+models, client-side feature configuration, and application-specific
+integrations. Group repeated findings across bundles.
+
+When present, capture client-side session and role logic, browser storage,
+GraphQL or streaming interfaces, environment configuration, and source-map
+references. Describe only the behavior supported by the supplied code.
+
+For each finding, include the stored artifact path, SHA-256, one relevant
+source URL, and a searchable symbol or short literal when available. Specify
+whether the evidence is code wired into a client feature, a standalone
+string or comment, example code, or a bundled dependency when the distinction
+can be established. A source URL shows where bytes were observed. Attribute
+code to the application or a dependency only when the code supports that
+attribution. Mark ambiguous ownership or usage explicitly when relevant.
+
+Preserve exact paths, parameter names, and methods when the code supplies
+them. Preserve unresolved expressions when a value is constructed
+dynamically and the supplied code cannot resolve it. Treat static code as
+evidence of what the client defines. Report runtime execution only when the
+supplied evidence records it.
+
+Use the shared finding format. If the artifacts yield no application-specific
+findings, say so.
